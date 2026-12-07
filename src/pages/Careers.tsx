@@ -155,9 +155,9 @@ export default function Careers() {
               <Reveal delay={0.08}>
                 <div className="group relative mr-8 overflow-hidden rounded-2xl md:mr-10">
                   <img
-                    src={images.team}
+                    src={images.teamSquare}
                     alt="OCP team"
-                    className="aspect-video w-full object-cover object-[42%_30%] transition-transform duration-700 group-hover:scale-[1.035]"
+                    className="aspect-video w-full object-cover object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/65 via-transparent to-transparent" />
                   <p className="absolute bottom-5 left-5 text-sm font-bold text-white">

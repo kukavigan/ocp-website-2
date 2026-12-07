@@ -328,7 +328,7 @@ export default function Home() {
               {/* Image */}
               <div className="relative w-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-brand-navy shadow-2xl">
                 <motion.img
-                  src={images.team}
+                  src={images.teamSquare}
                   alt="OCP team"
                   initial={{
                     scale: 0.98,
@@ -340,7 +340,7 @@ export default function Home() {
                     duration: 1.4,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="block aspect-[4/3] w-full object-contain object-center"
+                  className="block aspect-[4/3] w-full object-cover object-center"
                 />
 
                 {/* Very subtle image depth only — no text */}

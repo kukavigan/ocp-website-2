@@ -1,4 +1,5 @@
 import ocpTeam from "@/assets/ocp-team.jpg";
+import ocpTeam1 from "@/assets/ocp-team-square.jpg";
 import ocpMeet from "@/assets/ocp-meet.jpg";
 import ocpMeeting from "@/assets/ocp-meeting.jpg";
 
@@ -27,6 +28,7 @@ import iso27001 from "@/assets/iso27001.png";
 
 export const images = {
   team: ocpTeam,
+  teamSquare: ocpTeam1,
   meeting: ocpMeet,
   support: mrikaHelp,
   agent: focusedWork,
