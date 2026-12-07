@@ -1,10 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Linkedin, MapPin } from "lucide-react";
 import { navLinks, companyInfo } from "@/data/site";
 import ocpLogo from "@/assets/ocp-logo.png";
-
-// Keep Industries in the project, but hide it from the footer
-const visibleNavLinks = navLinks.filter((link) => link.path !== "/industries");
 
 // Preserve the original Explore / Company grouping
 const exploreLinks = navLinks
@@ -26,7 +23,7 @@ export default function Footer() {
 
       <div className="container-mw container-px relative">
         {/* Top statement */}
-        <div className="flex flex-col gap-6 border-b border-white/10 py-10 md:flex-row md:items-center md:justify-between">
+        <div className="border-b border-white/10 py-10">
           <div>
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-brand-green" />
@@ -41,14 +38,6 @@ export default function Footer() {
               <span className="text-brand-blueLight">Better Outcome.</span>
             </p>
           </div>
-
-          <Link
-            to="/contact"
-            className="group inline-flex w-fit items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:border-brand-blue/40 hover:bg-brand-blue"
-          >
-            Start a conversation
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
         </div>
 
         {/* Main footer */}
@@ -154,6 +143,15 @@ export default function Footer() {
                 </div>
               </div>
             </div>
+
+            {/* Start a conversation */}
+            <Link
+              to="/contact"
+              className="group mt-5 inline-flex w-fit items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:border-brand-blue/40 hover:bg-brand-blue"
+            >
+              Start a conversation
+              <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
 

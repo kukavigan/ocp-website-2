@@ -14,60 +14,8 @@ import { images } from "@/data/images";
 import Button from "@/components/ui/Button";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
-import ImageCard from "@/components/ui/ImageCard";
-import CTASection from "@/components/sections/CTASection";
 import plrbLogo from "@/assets/plrb_logo_2023-1.png";
 import sentryLogo from "@/assets/SentryLogo.png";
-
-function AnimatedNumber({
-  value,
-  suffix = "",
-  duration = 1.5,
-}: {
-  value: number;
-  suffix?: string;
-  duration?: number;
-}) {
-  const [display, setDisplay] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    let startTime: number | null = null;
-    let frame: number;
-
-    const animate = (time: number) => {
-      if (startTime === null) {
-        startTime = time;
-      }
-
-      const progress = Math.min((time - startTime) / (duration * 1000), 1);
-
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      setDisplay(Math.round(value * eased));
-
-      if (progress < 1) {
-        frame = requestAnimationFrame(animate);
-      }
-    };
-
-    frame = requestAnimationFrame(animate);
-
-    return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, [isInView, value, duration]);
-
-  return (
-    <span ref={ref}>
-      {display}
-      {suffix}
-    </span>
-  );
-}
 
 function AnimatedMetric({
   value,
@@ -110,7 +58,7 @@ function AnimatedMetric({
   return (
     <span ref={ref}>
       {prefix}
-      {count}
+      {count.toLocaleString("en-US")}
       {suffix}
     </span>
   );
@@ -234,7 +182,7 @@ export default function Home() {
 
         <div className="container-mw container-px relative">
           {/* MAIN HERO */}
-          <div className="grid items-center gap-12 pb-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:pb-12">
+          <div className="grid items-center gap-12 pb-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-10 lg:pb-12">
             {/* ================= LEFT SIDE ================= */}
             <div className="relative z-10">
               {/* Eyebrow */}
@@ -362,7 +310,7 @@ export default function Home() {
                 delay: 0.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative lg:pl-6"
+              className="relative"
             >
               {/* Decorative frame */}
               <motion.div
@@ -378,12 +326,12 @@ export default function Home() {
               />
 
               {/* Image */}
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 shadow-2xl">
+              <div className="relative w-full overflow-hidden rounded-[1.75rem] border border-white/10 bg-brand-navy shadow-2xl">
                 <motion.img
                   src={images.team}
                   alt="OCP team"
                   initial={{
-                    scale: 1.06,
+                    scale: 0.98,
                   }}
                   animate={{
                     scale: 1,
@@ -392,65 +340,12 @@ export default function Home() {
                     duration: 1.4,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="aspect-[4/3] w-full object-cover object-[31%_center] lg:aspect-[16/11]"
+                  className="block aspect-[4/3] w-full object-contain object-center"
                 />
 
                 {/* Very subtle image depth only — no text */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/20 via-transparent to-transparent" />
               </div>
-
-              {/* ISO BADGES — UNDER PHOTO */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 15,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.65,
-                }}
-                className="relative z-10 mt-4 grid grid-cols-2 gap-3"
-              >
-                {/* ISO 9001 */}
-                <Link
-                  to="/certifications"
-                  className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 backdrop-blur-sm transition-all duration-300 hover:border-brand-green/40 hover:bg-white/[0.08]"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-green/15 text-brand-green">
-                    <Check className="h-4 w-4" />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-bold text-white">ISO 9001</p>
-
-                    <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">
-                      Quality Management
-                    </p>
-                  </div>
-                </Link>
-
-                {/* ISO 27001 */}
-                <Link
-                  to="/certifications"
-                  className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 backdrop-blur-sm transition-all duration-300 hover:border-brand-blue/40 hover:bg-white/[0.08]"
-                >
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-blue/15 text-brand-blueLight">
-                    <LockKeyhole className="h-4 w-4" />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-bold text-white">ISO 27001</p>
-
-                    <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/40">
-                      Information Security
-                    </p>
-                  </div>
-                </Link>
-              </motion.div>
 
               {/* Decorative circle */}
               <motion.div
@@ -504,7 +399,7 @@ export default function Home() {
               />
             </motion.div>
 
-            {/* +20 */}
+            {/* 150k+ */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -513,11 +408,11 @@ export default function Home() {
               className="relative flex min-h-[125px] flex-col items-center justify-center border-b border-surface-200 px-4 text-center md:min-h-[145px] md:border-b-0 md:border-r"
             >
               <p className="text-4xl font-bold tracking-tight text-brand-blue md:text-5xl">
-                <AnimatedMetric value={20} prefix="+" />
+                <AnimatedMetric value={150} suffix="k+" />
               </p>
 
               <p className="mt-3 max-w-[170px] text-[10px] font-bold uppercase tracking-[0.1em] text-brand-navy/45 md:text-xs">
-                Years of Industry Experience
+                Inbound / Outbound Calls
               </p>
 
               <motion.div
@@ -529,7 +424,7 @@ export default function Home() {
               />
             </motion.div>
 
-            {/* 2 */}
+            {/* 1,200+ */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -538,11 +433,11 @@ export default function Home() {
               className="relative flex min-h-[125px] flex-col items-center justify-center border-r border-surface-200 px-4 text-center md:min-h-[145px]"
             >
               <p className="text-4xl font-bold tracking-tight text-brand-green md:text-5xl">
-                <AnimatedMetric value={2} />
+                <AnimatedMetric value={1200} suffix="+" />
               </p>
 
               <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.1em] text-brand-navy/45 md:text-xs">
-                ISO Certifications
+                Property Estimates Written
               </p>
 
               <motion.div
@@ -1332,7 +1227,9 @@ export default function Home() {
                             <p className="mt-1 text-sm leading-relaxed text-white/50 transition-colors duration-300 group-hover:text-white/65">
                               {index === 3
                                 ? "ISO 27001-aligned controls backed by managed cybersecurity expertise."
-                                : item.desc}
+                                : index === 2
+                                  ? "Structured quality assurance processes support consistency and continuous improvement."
+                                  : item.desc}
                             </p>
                           </div>
 
@@ -1511,59 +1408,7 @@ export default function Home() {
             subtitle="Standards and relationships that strengthen how we operate."
           />
 
-          <div className="mx-auto mt-12 grid max-w-6xl gap-5 md:grid-cols-3">
-            {/* ISO 9001 */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: 0.6,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              whileHover={{ y: -6 }}
-            >
-              <Link
-                to="/certifications"
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-surface-200 bg-white p-7 transition-all duration-500 hover:border-brand-green/30 hover:shadow-card"
-              >
-                {/* Top accent */}
-                <div className="absolute left-0 top-0 h-1 w-0 bg-brand-green transition-all duration-500 group-hover:w-full" />
-
-                <div className="flex items-start justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green transition-all duration-300 group-hover:bg-brand-green group-hover:text-white">
-                    <Check className="h-6 w-6" />
-                  </div>
-
-                  <ArrowUpRight className="h-5 w-5 text-brand-navy/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-brand-green" />
-                </div>
-
-                <div className="mt-7 flex items-center gap-3">
-                  <span className="h-px w-7 bg-brand-green" />
-
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
-                    Quality Management
-                  </p>
-                </div>
-
-                <h3 className="mt-3 text-2xl font-bold text-brand-navy transition-colors duration-300 group-hover:text-brand-green">
-                  ISO 9001
-                </h3>
-
-                <p className="mt-3 text-sm leading-relaxed text-brand-navy/60">
-                  Proven framework for quality, consistency, and continuous
-                  improvement
-                </p>
-
-                <div className="mt-auto pt-7">
-                  <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-brand-navy/35 transition-colors duration-300 group-hover:text-brand-green">
-                    Explore certification
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-
+          <div className="mx-auto mt-12 grid max-w-4xl gap-5 md:grid-cols-2">
             {/* ISO 27001 */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}

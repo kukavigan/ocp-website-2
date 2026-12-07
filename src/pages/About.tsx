@@ -1,7 +1,5 @@
 import { ArrowUpRight, Check, MapPin } from "lucide-react";
 import { motion } from "motion/react";
-import { Link } from "react-router-dom";
-import ocpLogo from "@/assets/ocp-logo-2.png";
 import { images } from "@/data/images";
 import { leadership, values } from "@/data/site";
 import PageHero from "@/components/sections/PageHero";
@@ -70,38 +68,23 @@ export default function About() {
 
       <section
         id="content"
-        className="relative overflow-hidden bg-[#F7F9FC] pt-20 pb-24 md:pt-28 md:pb-28"
+        className="relative overflow-hidden bg-[#F7F9FC] pt-20 md:pt-28"
       >
-        {/* OCP watermark — fitted to the introduction area */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[700px] overflow-hidden md:h-[650px]">
-          {/* Original background */}
-          <div className="absolute inset-0 bg-[#F7F9FC]" />
-
-          {/* Centered OCP watermark */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <img
-              src={ocpLogo}
-              alt=""
-              aria-hidden="true"
-              className="h-auto w-[90%] max-w-[1150px] object-contain opacity-[0.065] md:w-[75%]"
-              style={{
-                maskImage:
-                  "radial-gradient(ellipse at center, black 35%, transparent 80%)",
-                WebkitMaskImage:
-                  "radial-gradient(ellipse at center, black 35%, transparent 80%)",
-              }}
-            />
-          </div>
-
-          {/* Soft fade toward the bottom */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to bottom, transparent 45%, rgba(247,249,252,0.35) 75%, #F7F9FC 100%)",
-            }}
-          />
-        </div>
+        {/* Modern architectural grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[700px] md:h-[650px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(43,69,112,0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(43,69,112,0.055) 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
+            backgroundPosition: "center top",
+            maskImage:
+              "radial-gradient(ellipse at 50% 40%, black 20%, transparent 78%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse at 50% 40%, black 20%, transparent 78%)",
+          }}
+        />
 
         <div className="container-mw container-px relative">
           {/* Introduction */}
@@ -532,7 +515,13 @@ export default function About() {
                           duration: 0.6,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="aspect-[4/4.4] w-full object-cover object-top"
+                        className={`aspect-[4/4.4] w-full object-cover ${
+                          index === 0
+                            ? "object-[center_0%]"
+                            : index === 1
+                              ? "object-[center_50%]"
+                              : "object-[center_30%]"
+                        }`}
                       />
 
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-navy/65 via-transparent to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-80" />
@@ -576,60 +565,6 @@ export default function About() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/*COMPACT CTA*/}
-
-      <section className="relative w-full overflow-hidden bg-brand-blue py-14 text-white md:py-16">
-        <div className="absolute inset-0 grid-bg opacity-[0.06]" />
-
-        <div className="absolute -right-32 -top-40 h-80 w-80 rounded-full bg-white/10 blur-[100px]" />
-
-        <div className="container-mw container-px relative">
-          <Reveal>
-            <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
-                  Start a Conversation
-                </p>
-
-                <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-white md:text-4xl">
-                  Let's build stronger operations together.
-                </h2>
-
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/80">
-                  Discover how OCP can support your team with the people,
-                  processes, and expertise your operation needs.
-                </p>
-              </div>
-
-              <Link
-                to="/contact"
-                className="group inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-bold text-brand-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-              >
-                Talk to Our Team
-                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </div>
-
-            {/* Three requested highlights */}
-            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/20 pt-6">
-              {[
-                "Operational Expertise",
-                "Trusted Partnership",
-                "Scalable Support",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-2.5">
-                  <Check className="h-4 w-4 text-brand-green" />
-
-                  <span className="text-xs font-semibold text-white/90">
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
         </div>
       </section>
     </div>
